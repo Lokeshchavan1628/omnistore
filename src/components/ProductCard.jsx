@@ -50,7 +50,7 @@ function ProductCard({ product }) {
       </div>
 
       <div className="product-card__content">
-        <p className="product-card__category">{category}</p>
+        <p className="product-card__category" data-category={category}>{category}</p>
         <h3 className="product-card__title">{title}</h3>
         <p className="product-card__price">{formattedPrice}</p>
       </div>
