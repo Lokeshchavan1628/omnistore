@@ -1,54 +1,44 @@
-function Header({ cartCount = 0 }) {
+function Header({ cartCount = 0, categories = [] }) {
   return (
     <header className="header">
-      <div className="header__container">
-        <div className="header__brand">
+      <div className="header__top">
+        <a className="header__brand" href="#top">
+          <span className="header__title">OmniStore</span>
+          <span className="header__subtitle">The Signature Edit</span>
+        </a>
+
+        <div
+          className="header__cart"
+          role="img"
+          aria-label={`Shopping cart, ${cartCount} items`}
+        >
           <svg
-            className="header__logo"
-            width="32"
-            height="32"
+            width="24"
+            height="24"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+            strokeWidth="1.4"
             aria-hidden="true"
-            focusable="false"
           >
-            <path d="M5 8h14l1 13H4L5 8Z" />
-            <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+            <path d="M5 8h14l1 13H4Z" />
+            <path d="M8.5 11V7a3.5 3.5 0 0 1 7 0v4" />
           </svg>
-          <span className="header__title">OmniStore</span>
-        </div>
-
-        <div className="header__actions">
-          <div
-            className="header__cart"
-            role="img"
-            aria-label={`Shopping cart, ${cartCount} items`}
-          >
-            <svg
-              className="header__cart-icon"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <circle cx="9" cy="20" r="1.5" />
-              <circle cx="18" cy="20" r="1.5" />
-              <path d="M2 3h3l2.7 12.4h11.7L22 7H6" />
-            </svg>
-            <span className="header__cart-count">{cartCount}</span>
-          </div>
+          <span className="header__cart-count">{cartCount}</span>
         </div>
       </div>
+
+      <nav className="header__nav" aria-label="Categories">
+        <ul className="header__menu">
+          {categories.map(({ name, product }) => (
+            <li key={name}>
+              <a className="header__link" href={`#product-${product.id}`}>
+                {name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </header>
   );
 }

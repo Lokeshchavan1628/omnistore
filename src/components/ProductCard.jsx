@@ -1,15 +1,7 @@
 const FALLBACK_IMAGE = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(`
   <svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
-    <rect width="400" height="400" fill="#F8FAFC" />
-    <text
-      x="200"
-      y="200"
-      text-anchor="middle"
-      dominant-baseline="middle"
-      font-family="Inter, sans-serif"
-      font-size="20"
-      fill="#0F172A"
-    >
+    <rect width="400" height="400" fill="#F5F1E8" />
+    <text x="200" y="200" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#78716C">
       Image unavailable
     </text>
   </svg>
@@ -28,7 +20,7 @@ function handleImageError(event) {
 }
 
 function ProductCard({ product }) {
-  const { title, category, price, image } = product;
+  const { id, title, category, price, image } = product;
 
   const formattedPrice = price.toLocaleString("en-IN", {
     style: "currency",
@@ -37,7 +29,7 @@ function ProductCard({ product }) {
   });
 
   return (
-    <article className="product-card">
+    <article id={`product-${id}`} className="product-card">
       <div className="product-card__media">
         <img
           key={image}
@@ -50,7 +42,7 @@ function ProductCard({ product }) {
       </div>
 
       <div className="product-card__content">
-        <p className="product-card__category" data-category={category}>{category}</p>
+        <p className="product-card__category">{category}</p>
         <h3 className="product-card__title">{title}</h3>
         <p className="product-card__price">{formattedPrice}</p>
       </div>

@@ -1,19 +1,33 @@
-function Footer() {
+function Footer({ categories = [] }) {
   const currentYear = new Date().getFullYear();
 
   return (
     <footer className="footer">
-      <div className="footer__container">
-        <div className="footer__brand">
-          <p className="footer__title">OmniStore</p>
-          <p className="footer__description">
-            A modern marketplace for electronics, fashion, accessories and
-            lifestyle products.
-          </p>
-        </div>
+      <p className="footer__title">OmniStore</p>
+      <p className="footer__subtitle">The Signature Edit</p>
 
-        <p className="footer__copyright">
-          &copy; {currentYear} OmniStore. All rights reserved.
+      <nav aria-label="Footer categories">
+        <ul className="footer__menu">
+          {categories.map(({ name, product }) => (
+            <li key={name}>
+              <a className="footer__link" href={`#product-${product.id}`}>
+                {name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <p className="footer__description">
+        A curated collection of technology, fashion, accessories and lifestyle
+        essentials.
+      </p>
+
+      <div className="footer__bottom">
+        <p>&copy; {currentYear} OmniStore</p>
+        <p>
+          An educational project. Prices are sample values and nothing is for
+          sale.
         </p>
       </div>
     </footer>

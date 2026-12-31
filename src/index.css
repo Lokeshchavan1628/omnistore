@@ -1,27 +1,22 @@
 /* ========== Design tokens ========== */
 :root {
-  --color-primary: #1d4ed8;
-  --color-secondary: #6366f1;
-  --color-accent: #fbbf24;
-  --color-navy: #172554;
-  --color-background: #f1f5f9;
-  --color-surface: #ffffff;
-  --color-text: #0f172a;
-  --color-text-secondary: #64748b;
-  --color-border: #e2e8f0;
+  --color-black: #171717;
+  --color-black-deep: #0d0d0d;
+  --color-gold: #c6a76a;
+  --color-gold-dark: #80632f;
+  --color-ivory: #f5f1e8;
+  --color-beige: #e8dfd0;
+  --color-white: #ffffff;
+  --color-muted: #78716c;
+  --color-border: #e5dfd3;
 
-  --font-family: Inter, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: Inter, system-ui, sans-serif;
 
-  --space-xs: 0.5rem;
-  --space-sm: 0.75rem;
-  --space-md: 1rem;
-  --space-lg: 1.5rem;
-  --space-xl: 2rem;
-
-  --container-width: 1280px;
-  --page-padding: clamp(0.75rem, 3vw, 1.5rem);
-
-  color-scheme: light;
+  --container-width: 1360px;
+  --page-padding: clamp(1rem, 5vw, 4rem);
+  --section-space: clamp(3.5rem, 8vw, 7rem);
+  --header-height: 132px;
 }
 
 /* ========== Base ========== */
@@ -33,24 +28,30 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 1rem);
 }
 
 body {
   margin: 0;
-  min-height: 100vh;
-  background-color: var(--color-background);
-  color: var(--color-text);
-  font-family: var(--font-family);
-  line-height: 1.5;
+  background: var(--color-ivory);
+  color: var(--color-black);
+  font-family: var(--font-sans);
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
 h1,
 h2,
 h3,
-p {
+p,
+ul {
   margin: 0;
   overflow-wrap: break-word;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
 }
 
 img,
@@ -59,7 +60,25 @@ svg {
   max-width: 100%;
 }
 
-/* ========== Accessibility ========== */
+[hidden] {
+  display: none !important;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-gold-dark);
+  outline-offset: 4px;
+}
+
+@media (max-width: 599px) {
+  :root {
+    --header-height: 108px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -68,7 +87,7 @@ svg {
   *,
   *::before,
   *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+    animation: none !important;
+    transition: none !important;
   }
 }
